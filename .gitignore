@@ -1,0 +1,16 @@
+# PyCharm и IDE
+.idea/
+.vscode/
+*.xml
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+ENV/
+
+# Прочее
+.DS_Store
