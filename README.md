@@ -1,66 +1,64 @@
 # Beam Deflection Calculator (Macaulay Method)
 
-Библиотека на Python для расчета реакций опор и построения графиков прогиба балок с использованием метода Макколея и принципа суперпозиции.
+A Python library for calculating support reactions and generating deflection plots for beams using Macaulay’s Method and the Principle of Superposition.
 
-## Возможности
-- Расчет статически определимых (**Simply Supported**) и неопределимых (**Fixed-Fixed**, **Cantilever**) систем.
-- Поддержка нескольких сосредоточенных нагрузок (**PointLoad**) через принцип суперпозиции.
-- Автоматическое построение профиля прогиба в мм.
+## Features
+- Calculation of statically determinate (**Simply Supported**) and indeterminate (**Fixed-Fixed**, **Cantilever**) systems.
+- Support for multiple concentrated loads (**PointLoad**) via the principle of superposition.
+- Automated generation of deflection profiles in mm.
 
-## Технологии
+## Technologies
 - **Python 3.x**
-- **NumPy** (математические вычисления и функции Макколея)
-- **Matplotlib** (визуализация)
+- **NumPy** (mathematical computations and Macaulay functions)
+- **Matplotlib** (visualization)
 
-## Установка и запуск
+## Installation & Setup
 
-1. Клонируйте репозиторий:
+1. Clone the repository:
     git clone [https://github.com/bergruter/beam-deflection-cacl.git](https://github.com/bergruter/beam-deflection-cacl.git) 
 
-2. Установите зависимости:
+2. Install dependencies:
     pip install -r requirements.txt
 
-3. Запустите пример расчета:
+3. Run the example:
     python main.py
 
-После запуска программа генерирует график прогиба:
+The program generates a deflection plot after execution:
 
 ![Plot](assets/deflection.png)
 
-## Математическая модель
+## Mathematical Model
 
-Проект базируется на классической теории изгиба балок Эйлера-Бернулли. 
-Для расчета используется аналитический подход, что обеспечивает высокую точность без необходимости построения сложных конечно-элементных сеток.
+The project is based on the classical Euler-Bernoulli beam theory. An analytical approach is used for calculations, ensuring high precision without the need for complex finite element meshes.
 
-### 1. Уравнение изгиба
-Основой расчетов является дифференциальное уравнение прямой оси балки:
+### 1. The Bending Equation
+The foundation of the calculations is the differential equation of the beam's elastic curve:
 
 $$EI \frac{d^2y}{dx^2} = M(x)$$
 
-Где:
-* $E$ — модуль упругости материала (Па);
-* $I$ — момент инерции сечения ($м^4$);
-* $M(x)$ — изгибающий момент в сечении $x$ ($Н \cdot м$).
+Where:
+* $E$ — Modulus of elasticity (Pa);
+* $I$ — Area moment of inertia ($m^4$);
+* $M(x)$ — Bending moment at point $x$ ($N \cdot m$).
 
-### 2. Метод Макколея (Macaulay's Method)
-Для описания скачкообразных изменений момента (в местах приложения сил) используются функции Макколея (угловые скобки). Это позволяет записать уравнение прогиба для всей балки целиком, избегая разделения на участки:
+### 2. Macaulay's Method
+To describe discontinuous changes in the moment (at points of force application), Macaulay functions (angle brackets) are used. This allows writing a single deflection equation for the entire beam without dividing it into segments:
 
 $$\langle x - a \rangle^n = \begin{cases} 0, & x < a \\ (x - a)^n, & x \ge a \end{cases}$$
 
-Интегрируя уравнение момента дважды, мы получаем формулу для прогиба $y(x)$:
+By integrating the moment equation twice, we obtain the formula for deflection $y(x)$:
 
 $$EI \cdot y(x) = \iint M(x) \,dx + C_1x + C_2$$
 
-Константы интегрирования $C_1$ и $C_2$ автоматически вычисляются программой исходя из граничных условий (типа опор балки).
+Integration constants $C_1$ and $C_2$ are automatically calculated by the program based on the boundary conditions (beam support types).
 
-### 3. Принцип суперпозиции
-Для систем с несколькими нагрузками используется линейный принцип суперпозиции. Суммарный прогиб в любой точке $x$ равен сумме прогибов от каждой силы в отдельности:
+### 3. Principle of Superposition
+For systems with multiple loads, a linear principle of superposition is applied. The total deflection at any point $x$ is the sum of deflections from each individual force:
 
 $$y_{total}(x) = \sum_{i=1}^{n} y_i(x)$$
 
-# Будущие изменения
-
-- Добавление равномерно-распределенных нагрузок (UDL)
-- Экспорт данных в Excel или JSON
-- Поддержка балок переменного сечения
-- Unit-тесты
+## Future Improvements
+- Addition of Uniformly Distributed Loads (UDL)
+- Data export to Excel or JSON
+- Support for variable cross-section beams
+- Unit tests
